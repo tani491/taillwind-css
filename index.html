@@ -3,15 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body>
-<nav class="flex justify-between items-center p-8 bg-black text-white">
-  <h1 class="font-bold text-xl tracking-tighter">MOUSSA NDOYE</h1>
-  <div class="flex gap-6 text-sm">
-    <a href="#" class="hover:text-gray-400">Projets</a>
-    <a href="#" class="hover:text-gray-400">À propos</a>
-    <a href="#" class="hover:text-gray-400">Contact</a>
+<nav class="bg-black text-white p-8 border-b border-gray-800 relative">
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-xl tracking-tighter uppercase">Moussa Ndoye</h1>
+
+    <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none">
+      <span class="w-6 h-0.5 bg-white transition-all"></span>
+      <span class="w-6 h-0.5 bg-white transition-all"></span>
+      <span class="w-6 h-0.5 bg-white transition-all"></span>
+    </button>
+
+    <div id="menu" class="hidden absolute top-full left-0 w-full bg-black flex-col items-center gap-6 py-8 border-b border-gray-800 md:static md:flex md:flex-row md:w-auto md:py-0 md:border-none">
+      <a href="#projets" class="hover:text-[#d4f24d] transition">Projets</a>
+      <a href="#about" class="hover:text-[#d4f24d] transition">À propos</a>
+      <a href="#contact" class="hover:text-[#d4f24d] transition">Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -224,6 +233,15 @@
     </div>
   </footer>
 </section>
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+    menu.classList.toggle('flex');
+  });
+</script>
 </body>
 </html>
          
